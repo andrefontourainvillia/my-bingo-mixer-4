@@ -6,7 +6,7 @@ export function StartScreen({ onStart }: StartScreenProps) {
   return (
     <div className="paper-bg relative flex min-h-full items-center justify-center overflow-hidden p-6">
       <div className="pointer-events-none absolute left-4 top-6 text-doodle-red doodle-title text-xl text-doodle-red/90 md:left-10 md:top-10 md:text-2xl">
-        Lets mingle!
+        Let's mingle!
       </div>
       <div className="pointer-events-none absolute right-5 top-8 doodle-float rounded-full border-2 border-doodle-red bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-doodle-red md:right-14 md:top-12">
         Icebreaker
