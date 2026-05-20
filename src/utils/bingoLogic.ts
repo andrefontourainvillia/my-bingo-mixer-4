@@ -8,6 +8,21 @@ const BOARD_SIZE = 5;
 const CENTER_INDEX = 12; // 5x5 grid, center is index 12 (row 2, col 2)
 
 /**
+ * Four corner indices in a 5x5 bingo grid
+ * Grid positions: [ 0  1  2  3  4]
+ *                 [ 5  6  7  8  9]
+ *                 [10 11 12 13 14]
+ *                 [15 16 17 18 19]
+ *                 [20 21 22 23 24]
+ */
+const CORNER_INDICES = {
+  topLeft: 0,       // row 0, col 0
+  topRight: 4,      // row 0, col 4
+  bottomLeft: 20,   // row 4, col 0
+  bottomRight: 24,  // row 4, col 4
+} as const;
+
+/**
  * Shuffle an array using Fisher-Yates algorithm
  */
 function shuffleArray<T>(array: T[]): T[] {
@@ -96,6 +111,18 @@ function getWinningLines(): BingoLine[] {
     type: 'diagonal',
     index: 1,
     squares: [4, 8, 12, 16, 20],
+  });
+
+  // Four Corners: all four corner squares must be marked
+  lines.push({
+    type: 'corners',
+    index: 0,
+    squares: [
+      CORNER_INDICES.topLeft,
+      CORNER_INDICES.topRight,
+      CORNER_INDICES.bottomLeft,
+      CORNER_INDICES.bottomRight,
+    ],
   });
 
   return lines;

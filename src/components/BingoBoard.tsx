@@ -9,7 +9,7 @@ interface BingoBoardProps {
 
 export function BingoBoard({ board, winningSquareIds, onSquareClick }: BingoBoardProps) {
   return (
-    <div className="grid grid-cols-5 gap-1 w-full max-w-md mx-auto aspect-square">
+    <div className="mx-auto grid aspect-square w-full max-w-md grid-cols-5 gap-2 md:max-w-xl md:gap-2.5">
       {board.map((square) => (
         <BingoSquare
           key={square.id}

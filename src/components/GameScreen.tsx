@@ -17,38 +17,40 @@ export function GameScreen({
   onReset,
 }: GameScreenProps) {
   return (
-    <div className="flex flex-col min-h-full bg-gray-50">
-      {/* Header */}
-      <header className="flex items-center justify-between p-3 bg-white border-b border-gray-200">
+    <div className="paper-bg flex min-h-full flex-col">
+      <header className="relative mx-3 mt-3 flex items-center justify-between rounded-[16px] border-2 border-ink bg-paper px-2 py-2 shadow-[2px_3px_0_rgb(22_34_56_/_70%)] md:mx-auto md:mt-5 md:w-full md:max-w-3xl md:px-3">
         <button
           onClick={onReset}
-          className="text-gray-500 text-sm px-3 py-1.5 rounded active:bg-gray-100"
+          className="rounded-[12px] border-2 border-ink bg-white px-3 py-1.5 text-sm font-bold text-ink shadow-[2px_2px_0_rgb(22_34_56_/_65%)] transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0.5"
         >
           ← Back
         </button>
-        <h1 className="font-bold text-gray-900">Bingo Mixer</h1>
-        <div className="w-16"></div>
+        <h1 className="doodle-title text-3xl text-accent md:text-4xl">Bingo Mixer</h1>
+        <div className="flex w-20 justify-end px-1">
+          <span className="rounded-full border-2 border-doodle-red bg-white px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-doodle-red md:text-xs">
+            Play
+          </span>
+        </div>
       </header>
 
-      {/* Instructions */}
-      <p className="text-center text-gray-500 text-sm py-2 px-4">
+      <div className="mx-3 mt-3 rounded-[14px] border-2 border-ink bg-paper-ink px-4 py-2 text-center text-sm font-semibold text-ink-soft shadow-[2px_2px_0_rgb(22_34_56_/_45%)] md:mx-auto md:w-full md:max-w-3xl md:text-base">
         Tap a square when you find someone who matches it.
-      </p>
+      </div>
 
-      {/* Bingo indicator */}
       {hasBingo && (
-        <div className="bg-amber-100 text-amber-800 text-center py-2 font-semibold text-sm">
+        <div className="doodle-hatch mx-3 mt-3 rounded-[12px] border-2 border-ink bg-bingo py-2 text-center text-sm font-extrabold uppercase tracking-wide text-ink shadow-[2px_2px_0_rgb(22_34_56_/_55%)] md:mx-auto md:w-full md:max-w-3xl md:text-base">
           🎉 BINGO! You got a line!
         </div>
       )}
 
-      {/* Board */}
-      <div className="flex-1 flex items-center justify-center p-3">
-        <BingoBoard
-          board={board}
-          winningSquareIds={winningSquareIds}
-          onSquareClick={onSquareClick}
-        />
+      <div className="flex flex-1 items-center justify-center p-3 md:p-6">
+        <div className="doodle-card w-full max-w-md p-3 md:max-w-2xl md:p-5">
+          <BingoBoard
+            board={board}
+            winningSquareIds={winningSquareIds}
+            onSquareClick={onSquareClick}
+          />
+        </div>
       </div>
     </div>
   );

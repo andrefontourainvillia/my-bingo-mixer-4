@@ -304,6 +304,43 @@ describe('bingoLogic', () => {
       });
       expect(checkBingo(board)).toBeNull();
     });
+
+    it('should detect all four corners marked as a bingo', () => {
+      const board = generateBoard();
+      // Mark all four corners: 0 (top-left), 4 (top-right), 20 (bottom-left), 24 (bottom-right)
+      [0, 4, 20, 24].forEach((i) => {
+        board[i].isMarked = true;
+      });
+      const result = checkBingo(board);
+      expect(result).not.toBeNull();
+      expect(result?.type).toBe('corners');
+      expect(result?.squares).toEqual([0, 4, 20, 24]);
+    });
+
+    it('should not detect bingo when only 3 corners are marked', () => {
+      const board = generateBoard();
+      // Mark only 3 corners (missing bottom-right)
+      [0, 4, 20].forEach((i) => {
+        board[i].isMarked = true;
+      });
+      expect(checkBingo(board)).toBeNull();
+    });
+
+    it('should detect corners bingo even when other patterns are also complete', () => {
+      const board = generateBoard();
+      // Mark all four corners
+      [0, 4, 20, 24].forEach((i) => {
+        board[i].isMarked = true;
+      });
+      // Also mark the rest of the first row to create a row bingo
+      [1, 2, 3].forEach((i) => {
+        board[i].isMarked = true;
+      });
+      const result = checkBingo(board);
+      expect(result).not.toBeNull();
+      // Should match either corners or row (whichever comes first in getWinningLines)
+      expect(['corners', 'row']).toContain(result?.type);
+    });
   });
 
   describe('getWinningSquareIds', () => {

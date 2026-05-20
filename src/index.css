@@ -1,11 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Nunito:wght@500;700;800&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --color-accent: #2563eb;
-  --color-accent-light: #3b82f6;
-  --color-marked: #dcfce7;
-  --color-marked-border: #22c55e;
-  --color-bingo: #fbbf24;
+  --color-paper: #fffdf4;
+  --color-paper-ink: #fff9e7;
+  --color-ink: #162238;
+  --color-ink-soft: #40506b;
+
+  --color-accent: #245fb6;
+  --color-accent-light: #3a79d8;
+  --color-doodle-red: #d14d4d;
+  --color-doodle-yellow: #ffd451;
+
+  --color-marked: #dbeaff;
+  --color-marked-border: #245fb6;
+  --color-bingo: #ffd451;
+
+  --font-body: 'Nunito', sans-serif;
+  --font-doodle: 'Architects Daughter', cursive;
+}
+
+@keyframes doodleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes doodlePop {
+  0% {
+    transform: scale(0.94) rotate(-0.5deg);
+  }
+  70% {
+    transform: scale(1.03) rotate(0.6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes hatchMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 18px 18px;
+  }
+}
+
+.paper-bg {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(90deg, rgb(36 95 182 / 12%) 1px, transparent 1px),
+    linear-gradient(rgb(36 95 182 / 10%) 1px, transparent 1px),
+    radial-gradient(circle at 18% 14%, rgb(209 77 77 / 14%), transparent 32%),
+    radial-gradient(circle at 84% 10%, rgb(255 212 81 / 20%), transparent 24%);
+  background-size: 34px 34px, 34px 34px, 100% 100%, 100% 100%;
+}
+
+.doodle-card {
+  background: linear-gradient(180deg, var(--color-paper), var(--color-paper-ink));
+  border: 2px solid var(--color-ink);
+  border-radius: 18px 22px 16px 20px;
+  box-shadow: 3px 4px 0 rgb(22 34 56 / 60%);
+}
+
+.doodle-title {
+  font-family: var(--font-doodle);
+  letter-spacing: 0.03em;
+}
+
+.doodle-hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgb(36 95 182 / 12%),
+    rgb(36 95 182 / 12%) 4px,
+    transparent 4px,
+    transparent 12px
+  );
+  animation: hatchMove 4s linear infinite;
+}
+
+.doodle-pop {
+  animation: doodlePop 220ms ease-out;
+}
+
+.doodle-float {
+  animation: doodleFloat 2.8s ease-in-out infinite;
 }
 
 html,
@@ -16,6 +100,8 @@ body,
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
   -webkit-tap-highlight-color: transparent;
 }

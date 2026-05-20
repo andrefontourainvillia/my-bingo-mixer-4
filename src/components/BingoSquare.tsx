@@ -8,15 +8,17 @@ interface BingoSquareProps {
 
 export function BingoSquare({ square, isWinning, onClick }: BingoSquareProps) {
   const baseClasses =
-    'relative flex items-center justify-center p-1 text-center border border-gray-300 rounded transition-all duration-150 select-none min-h-[60px] text-xs leading-tight';
+    'relative flex min-h-[66px] select-none items-center justify-center rounded-[12px] border-2 border-ink bg-paper p-1 text-center text-[11px] leading-tight text-ink shadow-[2px_2px_0_rgb(22_34_56_/_55%)] transition-all duration-150 md:min-h-[82px] md:rounded-[14px] md:text-sm';
 
   const stateClasses = square.isMarked
     ? isWinning
-      ? 'bg-amber-200 border-amber-400 text-amber-900'
-      : 'bg-marked border-marked-border text-green-800'
-    : 'bg-white text-gray-700 active:bg-gray-100';
+      ? 'bg-bingo border-ink text-ink scale-[1.02] shadow-[3px_3px_0_rgb(22_34_56_/_75%)]'
+      : 'bg-marked border-marked-border text-accent'
+    : 'bg-paper text-ink hover:-translate-y-[1px] active:translate-y-[1px]';
 
-  const freeSpaceClasses = square.isFreeSpace ? 'font-bold text-sm' : '';
+  const freeSpaceClasses = square.isFreeSpace
+    ? 'doodle-hatch border-doodle-red bg-paper-ink font-extrabold text-doodle-red'
+    : '';
 
   return (
     <button
@@ -26,9 +28,11 @@ export function BingoSquare({ square, isWinning, onClick }: BingoSquareProps) {
       aria-pressed={square.isMarked}
       aria-label={square.isFreeSpace ? 'Free space' : square.text}
     >
-      <span className="wrap-break-word hyphens-auto">{square.text}</span>
+      <span className="wrap-break-word hyphens-auto px-1 font-bold">{square.text}</span>
       {square.isMarked && !square.isFreeSpace && (
-        <span className="absolute top-0.5 right-0.5 text-green-600 text-xs">✓</span>
+        <span className="doodle-title absolute -right-0.5 -top-1 text-base font-bold text-doodle-red md:text-lg">
+          ✓
+        </span>
       )}
     </button>
   );
